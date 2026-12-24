@@ -75,6 +75,7 @@ test("a correct equation pays gifts and a wrong one ends the run", () => {
   updateRun(winner, STEP_SECONDS, false);
   assert.equal(winner.giftCount, GIFTS_PER_CORRECT_ANSWER);
   assert.equal(winner.isOver, false);
+  assert.equal(winner.extraLives, 1);
 
   const loser = newRun();
   loser.hazards = [obstacle.equation(false)];
@@ -112,4 +113,21 @@ test("a long run unlocks every animal and meets every kind of obstacle and vehic
   }
   const vehicles = new Set(obstacles.map((hazard) => hazard.vehicle).filter(Boolean));
   assert.deepEqual([...vehicles].sort(), Object.keys(VEHICLES).sort());
+});
+
+test("an extra life absorbs one hit, after the bell", () => {
+  const run = newRun();
+  run.isMounted = true;
+  run.extraLives = 1;
+  const hitByTram = () => {
+    run.invulnerableSeconds = 0;
+    run.hazards = [obstacle.tram()];
+    updateRun(run, STEP_SECONDS, false);
+  };
+  hitByTram();
+  assert.deepEqual([run.isMounted, run.extraLives, run.isOver], [false, 1, false]);
+  hitByTram();
+  assert.deepEqual([run.extraLives, run.isOver], [0, false]);
+  hitByTram();
+  assert.equal(run.isOver, true);
 });

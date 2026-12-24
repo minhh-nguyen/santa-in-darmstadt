@@ -44,9 +44,10 @@ the phone to landscape, or keep rotation lock on and just hold it sideways.
 - Rockets start at 40 m and explode on contact. From 450 m they can arrive together with other hazards.
 - Tram, S-Bahn, RE, RB and buses H, K, L drive along the road: fly over them. A `!` warns before they come.
 - From 30 m, one to three homeless people sometimes run along the road asking for 2 euros: fly over them.
-- From 60 m, equations sometimes fly in. Fly into a correct one (`24÷6=4`) for 5 gifts; dodge a
+- From 60 m, equations sometimes fly in. Fly into a correct one (`24÷6=4`) for 5 gifts and an extra life; dodge a
   wrong one (`24÷6=5`), because touching it counts as a hit.
-- You drive Santa's reindeer sleigh. A collected sleigh bell absorbs one hit.
+- You drive Santa's reindeer sleigh. A collected sleigh bell absorbs one hit, and so does
+  each extra life. Extra lives add up; the bell is used first.
 
 ## Layout
 

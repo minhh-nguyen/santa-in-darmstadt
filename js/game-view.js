@@ -240,6 +240,7 @@ export function drawHud(painter, run, bestMeters) {
   painter.drawText(`${run.meters}M`, 4, 4, 1, PALETTE.W);
   painter.drawSprite(GIFT, 4, 14);
   painter.drawText(`${run.giftCount}`, 12, 14, 1, PALETTE.Y);
+  if (run.extraLives > 0) painter.drawText(`+${run.extraLives} LIFE`, 4, 24, 1, PALETTE.W);
   const best = `BEST ${bestMeters}M`;
   painter.drawText(best, width - painter.textWidth(best, 1) - 4, 4, 1, PALETTE.C);
   if (run.announcement && run.elapsed < run.announcement.until) {

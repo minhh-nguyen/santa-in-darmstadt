@@ -48,6 +48,7 @@ export function createRun(sceneWidth, random = Math.random) {
     nextBellMeters: 150,
     giftCount: 0,
     isMounted: false,
+    extraLives: 0,
     invulnerableSeconds: 0,
     announcement: null,
     blast: null,
@@ -261,6 +262,11 @@ function takeHit(run, hazard) {
     run.invulnerableSeconds = INVULNERABLE_SECONDS;
     return;
   }
+  if (run.extraLives > 0) {
+    run.extraLives -= 1;
+    run.invulnerableSeconds = INVULNERABLE_SECONDS;
+    return;
+  }
   run.isOver = true;
   run.crashKind = hazard.kind;
 }
@@ -304,11 +310,12 @@ export function updateRun(run, seconds, isThrusting) {
       takeHit(run, hazard);
       continue;
     }
-    // An equation is used up on contact: a right one pays gifts, a wrong one hurts.
+    // An equation is used up on contact: a right one pays gifts and a life, a wrong one hurts.
     hazard.isTaken = true;
     if (hazard.isCorrect) {
       run.giftCount += GIFTS_PER_CORRECT_ANSWER;
-      run.announcement = { text: `CORRECT! +${GIFTS_PER_CORRECT_ANSWER}`, until: run.elapsed + 1.2 };
+      run.extraLives += 1;
+      run.announcement = { text: "CORRECT! +1 LIFE", until: run.elapsed + 1.2 };
     } else {
       takeHit(run, hazard);
     }

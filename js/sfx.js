@@ -37,6 +37,7 @@ export function createSoundTracker() {
   let lastBlast = null;
   let lastAnnouncement = null;
   let wasMounted = false;
+  let previousLives = 0;
   let wasOver = false;
 
   return function soundsFor(run) {
@@ -61,13 +62,15 @@ export function createSoundTracker() {
     }
     if (run.blast && run.blast !== lastBlast) add("explosion");
     if (run.announcement !== lastAnnouncement && run.announcement?.text.startsWith("CORRECT")) add("correct");
-    if (wasMounted && !run.isMounted && !run.isOver) add("shield");
+    const hasUsedProtection = (wasMounted && !run.isMounted) || run.extraLives < previousLives;
+    if (hasUsedProtection && !run.isOver) add("shield");
     // A rocket already has its explosion.
     if (run.isOver && !wasOver && run.crashKind !== "rocket") add(run.crashKind === "equation" ? "wrong" : "crash");
 
     lastBlast = run.blast;
     lastAnnouncement = run.announcement;
     wasMounted = run.isMounted;
+    previousLives = run.extraLives;
     wasOver = run.isOver;
     return names;
   };
