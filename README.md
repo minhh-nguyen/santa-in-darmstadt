@@ -27,6 +27,7 @@ is deployed to GitHub Pages.
 ## Controls
 
 - Hold mouse, touch, Space, Up or Enter to fly; release to fall.
+- `M` mutes the music and the sound effects.
 - `P` or `Esc` pauses. The game also pauses when the window loses focus.
 - Click during the greeting to skip to the game.
 
@@ -55,6 +56,8 @@ the phone to landscape, or keep rotation lock on and just hold it sideways.
 | `js/game.js` | Run state and rules (no DOM) |
 | `js/game-view.js` | Drawing of the run and HUD |
 | `js/intro.js` | Christmas greeting sequence |
+| `js/sfx.js` | Synthesised sound effects for obstacles and hits |
+| `js/music.js` | Synthesised carols: Jingle Bells, We Wish You a Merry Christmas, Deck the Halls |
 | `js/scenery.js` | Sky, land and snow |
 | `js/landmarks.js` | Darmstadt: Mathildenhöhe, TU Darmstadt S2\|02, ULB and Schloss libraries, Mensa, döner shop, Luisenplatz, shop fronts (simplified drawings) |
 | `js/sprites.js`, `js/font.js`, `js/draw.js` | Pixel art, bitmap font, canvas helpers |
@@ -62,5 +65,5 @@ the phone to landscape, or keep rotation lock on and just hold it sideways.
 
 ## Limitations
 
-No sound. The best score is stored only in this browser. There is no upright (portrait) layout; a
+The music starts with the first click, and touch screens have no mute button. The best score is stored only in this browser. There is no upright (portrait) layout; a
 narrow desktop window shows the game letterboxed. No pause button on touch screens.

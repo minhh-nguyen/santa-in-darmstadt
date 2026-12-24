@@ -3,7 +3,9 @@ import { createPainter } from "./draw.js";
 import { drawGameOver, drawHint, drawHud, drawRun } from "./game-view.js";
 import { createRun, updateRun } from "./game.js";
 import { drawGreeting, drawSantaTeam, isSnowRushing } from "./intro.js";
+import { createMusic } from "./music.js";
 import { createScenery } from "./scenery.js";
+import { createSoundPlayer, createSoundTracker } from "./sfx.js";
 import { PALETTE } from "./sprites.js";
 
 const BEST_KEY = "santa-jet-rush-best";
@@ -15,10 +17,13 @@ const SKIP_DELAY_MS = 800;
 const canvas = document.getElementById("scene");
 const painter = createPainter(canvas);
 const scenery = createScenery(painter);
+const music = createMusic();
+const playSound = createSoundPlayer(music);
 
 // screen: "title" -> "intro" -> "playing" <-> "paused", "playing" -> "over"
 let screen = "title";
 let run = null;
+let soundsFor = null;
 let screenEnteredAt = performance.now();
 let previousFrameAt = performance.now();
 let isHolding = false;
@@ -65,12 +70,14 @@ function resize() {
 
 function startRun() {
   run = createRun(canvas.width);
+  soundsFor = createSoundTracker();
   enter("playing");
 }
 
 function press() {
   const msOnScreen = performance.now() - screenEnteredAt;
   isHolding = true;
+  music.start();
   if (screen === "title") {
     scenery.reset(true);
     enter("intro");
@@ -79,7 +86,7 @@ function press() {
   } else if (screen === "over" && msOnScreen > RETRY_DELAY_MS) {
     startRun();
   } else if (screen === "paused") {
-    enter("playing");
+    resume();
   }
 }
 
@@ -87,8 +94,14 @@ function release() {
   isHolding = false;
 }
 
+function resume() {
+  music.start();
+  enter("playing");
+}
+
 function pause() {
-  release();
+  isHolding = false;
+  music.pause();
   if (screen === "playing") enter("paused");
 }
 
@@ -102,6 +115,7 @@ function render(frameTime) {
 
   if (isPlaying) {
     updateRun(run, seconds, isHolding);
+    soundsFor(run).forEach(playSound);
     if (run.isOver) {
       bestMeters = Math.max(bestMeters, run.meters);
       saveBest();
@@ -135,13 +149,19 @@ function render(frameTime) {
 const FLY_KEYS = [" ", "ArrowUp", "Enter"];
 
 window.addEventListener("pointerdown", press);
-window.addEventListener("pointerup", release);
+window.addEventListener("pointerup", () => {
+  release();
+  // Some phones only allow sound to start when the finger is lifted.
+  if (screen !== "paused") music.start();
+});
 window.addEventListener("pointercancel", release);
 window.addEventListener("contextmenu", (event) => event.preventDefault());
 window.addEventListener("keydown", (event) => {
   if (event.key === "p" || event.key === "P" || event.key === "Escape") {
-    if (screen === "paused") enter("playing");
-    else pause();
+    if (screen === "paused") resume();
+    else if (screen === "playing") pause();
+  } else if (event.key === "m" || event.key === "M") {
+    music.toggleMute();
   } else if (FLY_KEYS.includes(event.key)) {
     event.preventDefault();
     if (!event.repeat) press();
