@@ -14,6 +14,16 @@ python3 -m http.server 3000
 Then open `http://localhost:3000`. Opening `index.html` directly does not work, because browsers
 block JavaScript modules on `file://`.
 
+## Test and deploy
+
+```bash
+npm test
+```
+
+Needs Node 22 or newer and no packages. On every push and pull request, GitHub Actions
+(`.github/workflows/ci-cd.yml`) checks the syntax and runs the tests. A push to `main` that passes
+is deployed to GitHub Pages.
+
 ## Controls
 
 - Hold mouse, touch, Space, Up or Enter to fly; release to fall.
