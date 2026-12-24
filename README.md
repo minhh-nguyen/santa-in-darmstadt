@@ -3,7 +3,7 @@
 A pixel-art Christmas greeting that turns into an endless flying game. Plain HTML, CSS and
 JavaScript modules; all graphics are drawn on a canvas.
 
-Play it online: <https://minhh-nguyen.github.io/santa-jet-rush/>
+Play it online: <https://minhh.systems/santa-jet-rush/>
 
 ## Run
 
